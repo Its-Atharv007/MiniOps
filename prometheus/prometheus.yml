@@ -3,16 +3,16 @@ global:
   evaluation_interval: 15s
 
 scrape_configs:
-  - job_name: 'miniops-app'
-    metrics_path: '/metrics'
+  - job_name: "miniops-app"
+    metrics_path: "/metrics"
     scrape_interval: 15s
     static_configs:
-      - targets: ['miniops-app:3001']
+      - targets: ["miniops-app:3001"]
         labels:
-          application: 'MiniOps Demo App'
-          environment: 'production'
+          application: "MiniOps Demo App"
+          environment: "production"
 
-  - job_name: 'blackbox-http'
+  - job_name: "blackbox-http"
     metrics_path: /probe
     params:
       module: [http_2xx]
@@ -20,6 +20,7 @@ scrape_configs:
     static_configs:
       - targets:
           - http://miniops-app:3001/health
+          - https://its-atharv007.github.io/MiniTasks-Sample/health/
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
